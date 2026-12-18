@@ -7,7 +7,7 @@
 
 services:
   keycloak:
-    image: quay.io/keycloak/keycloak:26.8.2
+    image: quay.io/keycloak/keycloak:26.8.3
     # start-dev: plain HTTP and an embedded database. Development only; production uses `start`,
     # which requires TLS and an external database.
     # --import-realm: on first start, create realms from ./keycloak/import
@@ -67,7 +67,7 @@ services:
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
 
   redis:
-    image: redis:8.10.3-alpine
+    image: redis:8.12.2-alpine
     # A pure cache: no persistence, a memory cap, and least-recently-used eviction when full
     command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
     ports:
@@ -77,7 +77,7 @@ services:
   observability:
     # Grafana's all-in-one OpenTelemetry backend for development: an OTLP collector plus
     # Prometheus (metrics), Tempo (traces), Loki (logs) and Grafana to explore them.
-    image: grafana/otel-lgtm:0.41.0
+    image: grafana/otel-lgtm:0.43.0
     ports:
       - "13000:3000"   # Grafana UI (user admin / admin)
       # 4317/4318 are inside a range Windows reserves, hence 14317/14318
@@ -185,7 +185,7 @@ services:
               capabilities: [gpu]
 
   qdrant:
-    image: qdrant/qdrant:v1.20.2
+    image: qdrant/qdrant:v1.20.4
     # Vector database: stores embeddings and finds the nearest ones quickly (HNSW index)
     environment:
       # Qdrant sends anonymous usage statistics by default; this turns them off
@@ -198,7 +198,7 @@ services:
 
   llm:
     # vLLM: an OpenAI-compatible server for open models (continuous batching, paged KV cache)
-    image: vllm/vllm-openai:v0.34.0
+    image: vllm/vllm-openai:v0.35.0
     # Opt-in like the embedding server: needs an NVIDIA GPU.
     profiles: ["gpu"]
     command:
